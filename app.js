@@ -32,10 +32,10 @@
     ]
   };
 
-  const state = {category:"eat",mood:"any",results:[]};
-  const overlay = $("#pick-overlay");
   const $ = (selector) => document.querySelector(selector);
-  const $$ = (selector) => [...document.querySelectorAll(selector)];
+  const $ = (selector) => [...document.querySelectorAll(selector)];
+  const state = {category:"eat",mood:"any",results:[],winner:null,locationCoordinates:null};
+  const overlay = $("#pick-overlay");
   const budget = $("#budget"), time = $("#time"), results = $("#results"), grid = $("#result-grid"), finalPick = $("#final-pick");
   const moneyRanges = {low:[0,50000],mid:[50000,100000],high:[100000,200000],premium:[200000,Infinity]};
   const shuffle = (arr) => [...arr].sort(() => Math.random() - .5);
@@ -55,6 +55,20 @@
     });
     return list;
   }
+  function mapsUrl(item){
+    const area=$("#area").value.trim();
+    const coords=state.locationCoordinates;
+    const nearby=coords ? `near ${coords.latitude},${coords.longitude}` : (area ? `near ${area}` : "");
+    const query=[item.name,nearby].filter(Boolean).join(" ");
+    const params=new URLSearchParams({api:"1",query,utm_source:"Picksy",utm_campaign:"recommendation"});
+    return "https://www.google.com/maps/search/?"+params.toString();
+  }
+  const grabFoodUrl="https://www.grab.com/vn/food-/";
+  function actionLinks(item,category){
+    const map=mapsUrl(item);
+    const mapLabel=category==="go"?"Tìm địa điểm trên Maps":"Tìm quán trên Maps";
+    return `<div class="result-actions"><a class="action-link primary-action" href="${map}" target="_blank" rel="noopener noreferrer">⌖ ${mapLabel}</a>${category!=="go"?`<a class="action-link" href="${grabFoodUrl}" target="_blank" rel="noopener noreferrer">↗ Mở GrabFood</a>`:""}</div>`;
+  }
   function renderResults(){
     const matches=getMatches();
     if(!matches.length){notify("Chưa tìm thấy lựa chọn khớp hết tiêu chí. Thử nới lỏng một chút nhé!");return;}
@@ -70,6 +84,7 @@
         <div class="result-visual ${item.tone}" style="background:${toneColor(item.tone)}"><span>${item.emoji}</span></div>
         <div class="result-type">${item.type}</div><h3>${item.name}</h3><p class="result-reason">${item.reason}</p>
         <div class="result-meta"><span class="meta-pill">◷ ${item.timeLabel}</span><span class="meta-pill">₫ ${item.priceLabel}</span></div>
+        ${actionLinks(item,state.category)}
       </article>`;
     }).join("");
     results.classList.remove("hidden");
@@ -96,6 +111,7 @@
   function chooseForMe(){
     if(!state.results.length)return;
     const winner=state.results[Math.floor(Math.random()*state.results.length)];
+    state.winner=winner;
     const labels={eat:"HÔM NAY ĂN MÓN NÀY NHÉ",drink:"HÔM NAY UỐNG MÓN NÀY NHÉ",go:"GỢI Ý ĐI CHƠI HÔM NAY"};
     const halos={peach:"#f5d9ca",yellow:"#eee2b7",green:"#d7e4d0"};
     overlay.innerHTML=`<div class="winner-stage" style="--winner-halo:${halos[winner.tone]||halos.peach}">
@@ -105,7 +121,8 @@
       <h2 id="winner-title">${escapeHtml(winner.name)}</h2>
       <p>${escapeHtml(winner.reason)}</p>
       <div class="winner-meta"><span class="meta-pill">◷ ${winner.timeLabel}</span><span class="meta-pill">₫ ${winner.priceLabel}</span></div>
-      <div class="winner-actions"><button class="winner-again" type="button">Thử lựa chọn khác</button><button class="winner-done" type="button">Chốt món này ♥</button></div>
+      <div class="winner-actions"><button class="winner-again" type="button">Thử lựa chọn khác</button><button class="winner-done" type="button">Chốt lựa chọn ♥</button></div>
+      <div class="winner-external"><a class="action-link primary-action" href="${mapsUrl(winner)}" target="_blank" rel="noopener noreferrer">⌖ Tìm trên Google Maps</a>${state.category!=="go"?`<a class="action-link" href="${grabFoodUrl}" target="_blank" rel="noopener noreferrer">↗ Mở GrabFood</a>`:""}</div>
     </div>`;
     overlay.classList.remove("hidden");
     document.body.classList.add("modal-open");
@@ -120,6 +137,19 @@
   }
 
 
+  const locationButton=$("#use-location");
+  const locationHint=$("#location-hint");
+  locationButton.addEventListener("click",()=>{
+    if(!navigator.geolocation){locationHint.textContent="Trình duyệt này chưa hỗ trợ định vị.";return;}
+    locationHint.textContent="Đang xin quyền truy cập vị trí…";
+    navigator.geolocation.getCurrentPosition(position=>{
+      state.locationCoordinates={latitude:position.coords.latitude,longitude:position.coords.longitude};
+      $("#area").value="Vị trí hiện tại";
+      locationHint.textContent="Đã nhận vị trí. Chỉ dùng khi bạn mở tìm kiếm bản đồ.";
+      notify("Đã sẵn sàng tìm lựa chọn quanh bạn.");
+    },()=>{locationHint.textContent="Không lấy được vị trí. Bạn có thể nhập khu vực thủ công.";},{enableHighAccuracy:false,timeout:8000,maximumAge:300000});
+  });
+  $("#area").addEventListener("input",()=>{state.locationCoordinates=null;});
   const themeToggle=$("#theme-toggle");
   function applyTheme(theme){
     document.documentElement.dataset.theme=theme;
