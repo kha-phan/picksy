@@ -68,6 +68,11 @@
                 <label for="time">Bạn có bao nhiêu thời gian?</label>
                 <div class="select-wrap"><select id="time"><option value="any">Linh hoạt</option><option value="quick">Nhanh thôi · dưới 30 phút</option><option value="normal">Khoảng 1 tiếng</option><option value="long">Thoải mái · trên 1 tiếng</option></select><span>⌄</span></div>
               </div>
+              <div class="filter-group location-group">
+                <label for="area">Khu vực của bạn <span class="optional-label">không bắt buộc</span></label>
+                <div class="location-control"><input id="area" type="text" placeholder="Ví dụ: Quận 1, TP.HCM" autocomplete="address-level2" /><button id="use-location" type="button" class="location-button" title="Dùng vị trí hiện tại" aria-label="Dùng vị trí hiện tại">⌖</button></div>
+                <small class="field-hint" id="location-hint">Chỉ dùng để tạo tìm kiếm trên bản đồ; Picksy không lưu vị trí.</small>
+              </div>
               <div class="filter-group filter-mood">
                 <label>Bạn đang có mood...</label>
                 <div class="mood-options" id="mood-options">
