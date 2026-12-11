@@ -33,7 +33,7 @@
   };
 
   const $ = (selector) => document.querySelector(selector);
-  const $ = (selector) => [...document.querySelectorAll(selector)];
+  const $$ = (selector) => [...document.querySelectorAll(selector)];
   const state = {category:"eat",mood:"any",results:[],winner:null,locationCoordinates:null};
   const overlay = $("#pick-overlay");
   const budget = $("#budget"), time = $("#time"), results = $("#results"), grid = $("#result-grid"), finalPick = $("#final-pick");
