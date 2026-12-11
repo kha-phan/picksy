@@ -33,6 +33,7 @@
   };
 
   const state = {category:"eat",mood:"any",results:[]};
+  const overlay = $("#pick-overlay");
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => [...document.querySelectorAll(selector)];
   const budget = $("#budget"), time = $("#time"), results = $("#results"), grid = $("#result-grid"), finalPick = $("#final-pick");
@@ -87,16 +88,57 @@
   function renderCurrentSavedStates(){
     $$("[data-save]").forEach(button=>{const active=getSaved().includes(button.dataset.save);button.classList.toggle("saved",active);button.textContent=active?"♥":"♡";});
   }
+  function closeWinner(){
+    overlay.classList.remove("is-open");
+    document.body.classList.remove("modal-open");
+    window.setTimeout(()=>overlay.classList.add("hidden"),360);
+  }
   function chooseForMe(){
     if(!state.results.length)return;
     const winner=state.results[Math.floor(Math.random()*state.results.length)];
     const labels={eat:"HÔM NAY ĂN MÓN NÀY NHÉ",drink:"HÔM NAY UỐNG MÓN NÀY NHÉ",go:"GỢI Ý ĐI CHƠI HÔM NAY"};
-    finalPick.innerHTML=`<span class="winner-emoji">${winner.emoji}</span><div><span class="step-label">${labels[state.category]}</span><strong>${winner.name}</strong><p>${winner.reason} · ${winner.priceLabel}</p></div>`;
+    const halos={peach:"#f5d9ca",yellow:"#eee2b7",green:"#d7e4d0"};
+    overlay.innerHTML=`<div class="winner-stage" style="--winner-halo:${halos[winner.tone]||halos.peach}">
+      <button class="winner-close" type="button" aria-label="Đóng">×</button>
+      <span class="winner-kicker">${labels[state.category]}</span>
+      <div class="winner-art"><span class="winner-emoji-large">${winner.emoji}</span></div>
+      <h2 id="winner-title">${escapeHtml(winner.name)}</h2>
+      <p>${escapeHtml(winner.reason)}</p>
+      <div class="winner-meta"><span class="meta-pill">◷ ${winner.timeLabel}</span><span class="meta-pill">₫ ${winner.priceLabel}</span></div>
+      <div class="winner-actions"><button class="winner-again" type="button">Thử lựa chọn khác</button><button class="winner-done" type="button">Chốt món này ♥</button></div>
+    </div>`;
+    overlay.classList.remove("hidden");
+    document.body.classList.add("modal-open");
+    requestAnimationFrame(()=>overlay.classList.add("is-open"));
+    finalPick.innerHTML=`<span class="winner-emoji">${winner.emoji}</span><div><span class="step-label">${labels[state.category]}</span><strong>${escapeHtml(winner.name)}</strong><p>${escapeHtml(winner.reason)} · ${winner.priceLabel}</p></div>`;
     finalPick.classList.remove("hidden");
-    finalPick.scrollIntoView({behavior:"smooth",block:"nearest"});
+    overlay.querySelector(".winner-close").addEventListener("click",closeWinner);
+    overlay.querySelector(".winner-again").addEventListener("click",()=>{closeWinner();window.setTimeout(chooseForMe,380);});
+    overlay.querySelector(".winner-done").addEventListener("click",()=>{closeWinner();notify("Đã chốt! Chúc bạn có một lựa chọn thật vui 💛");});
+    overlay.addEventListener("click",event=>{if(event.target===overlay)closeWinner();},{once:true});
+    document.addEventListener("keydown",function onEscape(event){if(event.key==="Escape"){closeWinner();document.removeEventListener("keydown",onEscape);}});
   }
 
-  $$(".category-tab").forEach(button=>button.addEventListener("click",()=>{
+
+  const themeToggle=$("#theme-toggle");
+  function applyTheme(theme){
+    document.documentElement.dataset.theme=theme;
+    const dark=theme==="dark";
+    themeToggle.querySelector(".theme-glyph").textContent=dark?"☀":"☾";
+    themeToggle.querySelector(".theme-label").textContent=dark?"Giao diện sáng":"Giao diện tối";
+    themeToggle.setAttribute("aria-label",dark?"Chuyển sang giao diện sáng":"Chuyển sang giao diện tối");
+    document.querySelector('meta[name="theme-color"]').content=dark?"#171b17":"#f7f5ef";
+  }
+  let initialTheme="light";
+  try{initialTheme=localStorage.getItem("picksy-theme")||"light";}catch{}
+  applyTheme(initialTheme);
+  themeToggle.addEventListener("click",()=>{
+    const next=document.documentElement.dataset.theme==="dark"?"light":"dark";
+    applyTheme(next);
+    try{localStorage.setItem("picksy-theme",next);}catch{}
+  });
+
+  $(".category-tab").forEach(button=>button.addEventListener("click",()=>{
     $$(".category-tab").forEach(tab=>{tab.classList.remove("active");tab.setAttribute("aria-selected","false");});
     button.classList.add("active");button.setAttribute("aria-selected","true");state.category=button.dataset.category;
   }));
