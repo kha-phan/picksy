@@ -104,9 +104,19 @@
     $$("[data-save]").forEach(button=>{const active=getSaved().includes(button.dataset.save);button.classList.toggle("saved",active);button.textContent=active?"♥":"♡";});
   }
   function closeWinner(){
+    if(state.escapeHandler){document.removeEventListener("keydown",state.escapeHandler);state.escapeHandler=null;}
     overlay.classList.remove("is-open");
     document.body.classList.remove("modal-open");
     window.setTimeout(()=>overlay.classList.add("hidden"),360);
+  }
+  async function shareWinner(){
+    if(!state.winner)return;
+    const message=`Picksy gợi ý: ${state.winner.name} ✨\n${state.winner.reason}\nLess deciding. More living. ${window.location.href.split("#")[0]}`;
+    try{
+      if(navigator.share){await navigator.share({title:"Lựa chọn của mình trên Picksy",text:message});}
+      else if(navigator.clipboard && navigator.clipboard.writeText){await navigator.clipboard.writeText(message);notify("Đã sao chép lựa chọn để chia sẻ.");}
+      else{notify("Trình duyệt chưa hỗ trợ chia sẻ hoặc sao chép.");}
+    }catch(error){if(error.name!=="AbortError")notify("Chưa thể chia sẻ lúc này.");}
   }
   function chooseForMe(){
     if(!state.results.length)return;
@@ -121,7 +131,7 @@
       <h2 id="winner-title">${escapeHtml(winner.name)}</h2>
       <p>${escapeHtml(winner.reason)}</p>
       <div class="winner-meta"><span class="meta-pill">◷ ${winner.timeLabel}</span><span class="meta-pill">₫ ${winner.priceLabel}</span></div>
-      <div class="winner-actions"><button class="winner-again" type="button">Thử lựa chọn khác</button><button class="winner-done" type="button">Chốt lựa chọn ♥</button></div>
+      <div class="winner-actions"><button class="winner-again" type="button">Thử lựa chọn khác</button><button class="winner-share" type="button">Chia sẻ ↗</button><button class="winner-done" type="button">Chốt lựa chọn ♥</button></div>
       <div class="winner-external"><a class="action-link primary-action" href="${mapsUrl(winner)}" target="_blank" rel="noopener noreferrer">⌖ Tìm trên Google Maps</a>${state.category!=="go"?`<a class="action-link" href="${grabFoodUrl}" target="_blank" rel="noopener noreferrer">↗ Mở GrabFood</a>`:""}</div>
     </div>`;
     overlay.classList.remove("hidden");
@@ -132,8 +142,10 @@
     overlay.querySelector(".winner-close").addEventListener("click",closeWinner);
     overlay.querySelector(".winner-again").addEventListener("click",()=>{closeWinner();window.setTimeout(chooseForMe,380);});
     overlay.querySelector(".winner-done").addEventListener("click",()=>{closeWinner();notify("Đã chốt! Chúc bạn có một lựa chọn thật vui 💛");});
+    overlay.querySelector(".winner-share").addEventListener("click",shareWinner);
     overlay.addEventListener("click",event=>{if(event.target===overlay)closeWinner();},{once:true});
-    document.addEventListener("keydown",function onEscape(event){if(event.key==="Escape"){closeWinner();document.removeEventListener("keydown",onEscape);}});
+    state.escapeHandler=(event)=>{if(event.key==="Escape")closeWinner();};
+    document.addEventListener("keydown",state.escapeHandler);
   }
 
 
