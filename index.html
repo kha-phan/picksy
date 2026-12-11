@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f5ef" />
+  <meta name="description" content="Picksy giúp bạn nhanh chóng chọn ăn gì, uống gì và đi đâu. Less deciding. More living." />
+  <title>Picksy — Hôm nay chọn gì?</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Picksy trang chủ">
+        <span class="brand-mark">p<span>✳</span></span>
+        <span>picksy</span>
+      </a>
+      <div class="topbar-note"><span class="live-dot"></span> Một chút trợ giúp cho những quyết định mỗi ngày</div>
+      <a class="top-link" href="#how-it-works">Cách hoạt động <span>↗</span></a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> LESS DECIDING. MORE LIVING.</div>
+          <h1>Không biết<br>chọn gì? <em>Để Picksy.</em></h1>
+          <p class="hero-subtitle">Một lựa chọn nhỏ, bớt đi một lần phân vân. Tìm món ngon, đồ uống hay một nơi để đi — theo đúng mood của bạn.</p>
+          <div class="hero-proof">
+            <div class="avatar-stack"><span>🍜</span><span>🧋</span><span>🧡</span></div>
+            <span>Dành cho những người <strong>không muốn nghĩ quá lâu</strong></span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Minh họa những lựa chọn">
+          <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+          <div class="art-spark spark-a">✳</div><div class="art-spark spark-b">✦</div>
+          <div class="art-card card-back"><span class="mini-label">TODAY'S MOOD</span><strong>Good<br>things<br>ahead.</strong><span class="card-smile">☺</span></div>
+          <div class="art-card card-front"><span class="food-emoji">🍜</span><div><span class="mini-label">A LITTLE NUDGE</span><strong>Phở bò nhé?</strong><small>Nghe có vẻ hợp hôm nay.</small></div><span class="arrow-circle">↗</span></div>
+          <div class="floating-pill pill-top">✨ Một lựa chọn vừa vặn</div>
+          <div class="floating-pill pill-bottom">♡ No more “ăn gì cũng được”</div>
+        </div>
+      </section>
+
+      <section class="picker-section" id="picker">
+        <div class="section-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR DAILY PICKER</div><h2>Hôm nay mình <em>chọn gì?</em></h2></div>
+          <p>Chọn một tình huống.<br>Picksy lo phần còn lại.</p>
+        </div>
+
+        <div class="picker-panel">
+          <div class="category-tabs" role="tablist" aria-label="Bạn muốn chọn gì?">
+            <button class="category-tab active" data-category="eat" role="tab" aria-selected="true"><span class="tab-icon">🍲</span><span><strong>Ăn gì?</strong><small>Một món thật ngon</small></span></button>
+            <button class="category-tab" data-category="drink" role="tab" aria-selected="false"><span class="tab-icon">🧋</span><span><strong>Uống gì?</strong><small>Một chút chill</small></span></button>
+            <button class="category-tab" data-category="go" role="tab" aria-selected="false"><span class="tab-icon">🗺️</span><span><strong>Đi đâu?</strong><small>Đổi gió một chút</small></span></button>
+          </div>
+
+          <div class="filter-area">
+            <div class="filter-intro"><div><span class="step-label">01 / TELL US A LITTLE</span><h3>Hôm nay bạn muốn thế nào?</h3></div><span class="filter-aside">Không cần suy nghĩ nhiều đâu :)</span></div>
+            <div class="filter-grid">
+              <div class="filter-group">
+                <label for="budget">Ngân sách</label>
+                <div class="select-wrap"><select id="budget"><option value="any">Không giới hạn</option><option value="low">Tiết kiệm · dưới 50k</option><option value="mid">Vừa phải · 50–100k</option><option value="high">Thoải mái · 100–200k</option><option value="premium">Đặc biệt · trên 200k</option></select><span>⌄</span></div>
+              </div>
+              <div class="filter-group">
+                <label for="time">Bạn có bao nhiêu thời gian?</label>
+                <div class="select-wrap"><select id="time"><option value="any">Linh hoạt</option><option value="quick">Nhanh thôi · dưới 30 phút</option><option value="normal">Khoảng 1 tiếng</option><option value="long">Thoải mái · trên 1 tiếng</option></select><span>⌄</span></div>
+              </div>
+              <div class="filter-group filter-mood">
+                <label>Bạn đang có mood...</label>
+                <div class="mood-options" id="mood-options">
+                  <button class="mood-chip active" data-mood="any">✨ Bất kỳ</button>
+                  <button class="mood-chip" data-mood="comfort">🥰 Cần được vỗ về</button>
+                  <button class="mood-chip" data-mood="fresh">🌿 Thanh nhẹ</button>
+                  <button class="mood-chip" data-mood="adventure">⚡ Muốn đổi vị</button>
+                  <button class="mood-chip" data-mood="social">💬 Gặp gỡ</button>
+                </div>
+              </div>
+            </div>
+            <div class="filter-footer"><span><span class="tiny-spark">✳</span> Bạn có thể đổi lựa chọn bất cứ lúc nào.</span><button class="primary-button" id="find-button">Tìm lựa chọn cho mình <span>↗</span></button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="results-section hidden" id="results" aria-live="polite">
+        <div class="results-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> MADE FOR YOUR MOMENT</div><h2>Đây là vài lựa chọn <em>dành cho bạn.</em></h2><p id="result-caption">Picksy đã chọn ra những gợi ý phù hợp.</p></div><button class="text-button" id="edit-button">← Điều chỉnh tiêu chí</button></div>
+        <div class="result-grid" id="result-grid"></div>
+        <div class="decision-bar"><div><span class="step-label">02 / MAKE IT EASY</span><strong>Không muốn chọn nữa?</strong><small>Để Picksy chọn ngẫu nhiên một phương án nhé.</small></div><button class="dark-button" id="surprise-button"><span>✦</span> Chọn giúp mình!</button></div>
+        <div class="final-pick hidden" id="final-pick"></div>
+      </section>
+
+      <section class="how-section" id="how-it-works">
+        <div class="how-heading"><div class="eyebrow"><span class="eyebrow-line"></span> SMALL DECISIONS, MADE LIGHTER</div><h2>Chỉ cần 3 bước <em>nhẹ tênh.</em></h2></div>
+        <div class="steps">
+          <article class="step-card"><span class="step-number">01</span><div class="step-illustration peach">🧭</div><h3>Nói Picksy biết</h3><p>Chọn bạn muốn ăn, uống hay đi đâu. Thêm một chút ngân sách và tâm trạng.</p></article>
+          <article class="step-card"><span class="step-number">02</span><div class="step-illustration yellow">✨</div><h3>Xem vài gợi ý</h3><p>Nhận một shortlist ngắn gọn, vừa đủ để bạn không phải lướt mãi.</p></article>
+          <article class="step-card"><span class="step-number">03</span><div class="step-illustration green">💛</div><h3>Chốt và tận hưởng</h3><p>Chọn điều khiến bạn thấy hợp nhất — hoặc để Picksy quyết định hộ.</p></article>
+        </div>
+      </section>
+
+      <section class="closing-banner"><div><span class="eyebrow light">A FRIENDLY REMINDER</span><h2>Ngày vui bắt đầu từ<br>một lựa chọn nhỏ.</h2></div><div class="closing-right"><span>Hôm nay, cứ để mọi thứ đơn giản thôi.</span><a href="#picker" class="light-button">Chọn cùng Picksy <span>↑</span></a></div><span class="banner-star">✳</span></section>
+    </main>
+
+    <footer class="footer"><a class="brand" href="#"><span class="brand-mark">p<span>✳</span></span><span>picksy</span></a><span>Less deciding. More living.</span><span class="footer-note">Made for everyday little decisions <span>♥</span></span></footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
