@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f7f5ef" />
+  <meta name="color-scheme" content="light dark" />
   <meta name="description" content="Picksy giúp bạn nhanh chóng chọn ăn gì, uống gì và đi đâu. Less deciding. More living." />
   <title>Picksy — Hôm nay chọn gì?</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -15,11 +16,11 @@
   <div class="site-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Picksy trang chủ">
-        <span class="brand-mark">p<span>✳</span></span>
+        <span class="brand-mark" aria-hidden="true"><span class="brand-letter">p</span><span class="brand-spark">✳</span></span>
         <span>picksy</span>
       </a>
       <div class="topbar-note"><span class="live-dot"></span> Một chút trợ giúp cho những quyết định mỗi ngày</div>
-      <a class="top-link" href="#how-it-works">Cách hoạt động <span>↗</span></a>
+      <div class="top-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Chuyển giao diện sáng/tối" title="Chuyển giao diện"><span class="theme-glyph" aria-hidden="true">☾</span><span class="theme-label">Giao diện tối</span></button><a class="top-link" href="#how-it-works">Cách hoạt động <span>↗</span></a></div>
     </header>
 
     <main>
@@ -105,6 +106,7 @@
     <footer class="footer"><a class="brand" href="#"><span class="brand-mark">p<span>✳</span></span><span>picksy</span></a><span>Less deciding. More living.</span><span class="footer-note">Made for everyday little decisions <span>♥</span></span></footer>
   </div>
   <div class="toast" id="toast" role="status"></div>
+  <div class="pick-overlay hidden" id="pick-overlay" role="dialog" aria-modal="true" aria-labelledby="winner-title"></div>
   <script src="./app.js"></script>
 </body>
 </html>
