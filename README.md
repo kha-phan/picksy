@@ -14,6 +14,10 @@ This first version is intentionally static and dependency-free:
 - A shortlist of up to three recommendations with a short explanation.
 - A random final pick from the shortlist.
 - Save/unsave ideas in browser local storage.
+- Light and dark themes with a remembered preference.
+- Optional area entry or browser geolocation (only after the user taps the location button).
+- Google Maps search links for recommendations and an official GrabFood entry point for food/drink ideas.
+- Animated final-pick dialog with a blurred backdrop.
 - No sign-in, backend, AI, API key, or paid service required.
 
 ### Run locally
@@ -43,7 +47,7 @@ Open http://localhost:8080.
 
 - Recommendation data is a curated sample catalogue embedded in `app.js`. It is not live restaurant, venue, inventory, or opening-hours data.
 - Price ranges are illustrative estimates, not verified quotes.
-- Location-aware venue discovery, group voting, accounts, analytics, and payments are intentionally out of scope for Phase 1.
+- Live venue data, verified prices/opening hours, direct restaurant ordering, group voting, accounts, analytics, and payments remain out of scope. Maps links open a search query, not a verified venue listing. GrabFood opens its official Vietnam entry page; the user still chooses the restaurant and item inside Grab.
 - Favourites are stored only in the current browser using local storage. Clearing browser data will clear them.
 
 ## Next validation questions
