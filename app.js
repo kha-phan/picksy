@@ -180,7 +180,7 @@
     try{localStorage.setItem("picksy-theme",next);}catch{}
   });
 
-  $(".category-tab").forEach(button=>button.addEventListener("click",()=>{
+  $$(".category-tab").forEach(button=>button.addEventListener("click",()=>{
     $$(".category-tab").forEach(tab=>{tab.classList.remove("active");tab.setAttribute("aria-selected","false");});
     button.classList.add("active");button.setAttribute("aria-selected","true");state.category=button.dataset.category;
   }));
