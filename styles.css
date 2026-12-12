@@ -81,3 +81,45 @@ body.modal-open{overflow:hidden}
 .location-group{grid-column:1/-1}.optional-label{font-weight:400;color:var(--text-soft);margin-left:5px}.location-control{height:45px;display:flex;border:1px solid var(--line);border-radius:9px;background:var(--surface);overflow:hidden}.location-control input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);padding:0 13px;font:inherit;font-size:11px}.location-button{width:46px;border:0;border-left:1px solid var(--line);background:var(--surface-soft);color:var(--orange-dark);font-size:22px}.location-button:hover{background:var(--green)}.field-hint{display:block;color:var(--text-soft);font-size:9px;margin-top:7px}.result-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px;padding-top:13px;border-top:1px solid var(--line)}.action-link{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;text-decoration:none;color:var(--ink);font-size:10px;font-weight:700;transition:transform .2s,border-color .2s,background .2s}.action-link:hover{transform:translateY(-2px);border-color:var(--orange);background:var(--surface-soft)}.action-link.primary-action{background:#e8eee3;border-color:#d6e1ce;color:#354633}[data-theme="dark"] .action-link.primary-action{background:#344333;border-color:#4a6047;color:#e1ebd9}[data-theme="dark"] .location-control{background:var(--surface);border-color:var(--line)}[data-theme="dark"] .location-button{background:#303830;border-color:var(--line);color:#f09a79}.winner-actions{flex-wrap:wrap}.winner-external{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:1}.winner-external .action-link{background:var(--surface);padding:10px 13px}.winner-external .action-link.primary-action{background:#e8eee3}[data-theme="dark"] .winner-external .action-link.primary-action{background:#344333;color:#e1ebd9}@media(max-width:620px){.result-actions .action-link{flex:1}.location-group{grid-column:auto}}
 
 .winner-share{background:var(--surface);border:1px solid var(--line);color:var(--ink)}.winner-share:hover{transform:translateY(-2px);border-color:var(--orange)}
+
+
+/* Winner modal layout fix: keep the decorative halo inside the illustration area. */
+.pick-overlay{overflow-y:auto;overscroll-behavior:contain}
+.winner-stage{
+  width:min(540px,100%);
+  max-height:calc(100dvh - 40px);
+  overflow-y:auto;
+  padding:30px 34px 28px;
+}
+.winner-stage:before{
+  width:190px;
+  height:190px;
+  top:82px;
+  opacity:.58;
+}
+.winner-kicker{display:block;padding:0 38px}
+.winner-art{
+  width:210px;
+  height:176px;
+  margin:10px auto 12px;
+}
+.winner-art:before,.winner-art:after{inset:12px 8px}
+.winner-art:after{inset:3px 30px}
+.winner-emoji-large{font-size:94px}
+.winner-stage h2{margin:5px 0 8px}
+.winner-stage p{max-width:390px;padding:0 8px}
+.winner-meta{margin:14px 0 18px}
+.winner-actions{gap:9px}
+.winner-actions button{min-height:44px}
+.winner-external{margin-top:14px}
+@media(max-width:620px){
+  .pick-overlay{padding:14px;align-items:center}
+  .winner-stage{max-height:calc(100dvh - 28px);padding:26px 18px 22px}
+  .winner-stage:before{width:164px;height:164px;top:70px}
+  .winner-art{width:184px;height:154px;margin:8px auto 10px}
+  .winner-emoji-large{font-size:82px}
+  .winner-stage h2{font-size:clamp(24px,7vw,30px)}
+  .winner-actions{display:grid;grid-template-columns:1fr 1fr}
+  .winner-actions .winner-done{grid-column:1/-1}
+  .winner-external .action-link{flex:1}
+}
